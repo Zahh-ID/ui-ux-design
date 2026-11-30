@@ -37,8 +37,8 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b-3 border-black bg-background-light shadow-[0_4px_0_0_#000] short:h-12">
-      <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-6 lg:px-12">
-        <a className="group flex items-center gap-2 sm:gap-3" href="#home">
+      <nav aria-label="Page sections" className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-6 lg:px-12">
+        <a className="group flex items-center gap-2 sm:gap-3" href="#home" aria-label="Squad 5 home" aria-current={active === "home" ? "location" : undefined}>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-clip rounded-xl border-3 border-black shadow-neobrutal-sm transition-transform group-hover:-rotate-6 sm:h-10 sm:w-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -60,7 +60,7 @@ export function SiteHeader() {
               <a
                 key={l.id}
                 href={`#${l.id}`}
-                aria-current={isActive ? "true" : undefined}
+                aria-current={isActive ? "location" : undefined}
                 className={`rounded-full border-3 px-3 py-2 font-display text-sm font-bold text-black transition-all sm:px-4 sm:py-2.5 sm:text-base ${
                   isActive
                     ? "border-black bg-primary shadow-neobrutal-sm"

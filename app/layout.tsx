@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
+import { PrototypeViewer } from "./prototype-viewer";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
         />
-        {children}
+        <PrototypeViewer>{children}</PrototypeViewer>
       </body>
     </html>
   );

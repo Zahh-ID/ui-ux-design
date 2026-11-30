@@ -46,7 +46,14 @@ html {
   /* Smooth in-page jumps for the nav anchors. The page scrolls normally -
      no scroll-snap (it was trapping the last screen out of reach). */
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
+@media (max-height: 640px) {
+  html {
+    scroll-padding-top: 3rem;
+  }
+}
+
 html,
 body {
   margin: 0;

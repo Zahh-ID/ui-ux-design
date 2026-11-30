@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FrameHeight } from "./frame-height";
 import { SiteHeader } from "./site-header";
 import { TeamDeck } from "./team-deck";
@@ -138,10 +139,10 @@ export default function Home() {
               </div>
 
               <div className="relative z-10 flex flex-col items-stretch gap-3 border-t-3 border-black/20 pt-[clamp(0.75rem,2vh,1.75rem)] sm:flex-row sm:items-center sm:gap-4 short:pt-3">
-                <button className="flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full border-3 border-black bg-card-light px-[clamp(1.25rem,3vw,2rem)] py-[clamp(0.6rem,1.6vh,1rem)] text-center font-display text-[clamp(1rem,1.4vw+0.4rem,1.25rem)] font-extrabold text-black shadow-neobrutal transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-neobrutal-sm active:translate-x-1.5 active:translate-y-1.5">
+                <a href="#work" className="flex shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full border-3 border-black bg-card-light px-[clamp(1.25rem,3vw,2rem)] py-[clamp(0.6rem,1.6vh,1rem)] text-center font-display text-[clamp(1rem,1.4vw+0.4rem,1.25rem)] font-extrabold text-black shadow-neobrutal transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-neobrutal-sm active:translate-x-1.5 active:translate-y-1.5">
                   <span>See Our Works!!</span>
                   <span className="material-symbols-outlined font-black">arrow_forward</span>
-                </button>
+                </a>
                 
               </div>
             </div>
@@ -340,7 +341,8 @@ function ProjectContent({
   primaryBg,
   secondaryLabel,
   secondaryIcon,
-  primaryHref,
+  prototypeHref,
+  designHref,
 }: {
   tag: string;
   title: string;
@@ -350,7 +352,8 @@ function ProjectContent({
   primaryBg: string;
   secondaryLabel: string;
   secondaryIcon: string;
-  primaryHref?: string;
+  prototypeHref: string;
+  designHref: string;
 }) {
   return (
     <div className="flex-1">
@@ -363,17 +366,15 @@ function ProjectContent({
       <h3 className="mt-3 font-display text-2xl font-extrabold text-black sm:text-3xl">{title}</h3>
       <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-600">{desc}</p>
       <div className="mt-4 flex flex-wrap gap-3">
-        <a
-          href="https://ui-ux-pendidikan.0xzahh.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href={prototypeHref}
           className={`inline-flex items-center gap-1.5 rounded-full border-3 border-black px-5 py-2.5 font-display text-sm font-bold shadow-neobrutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neobrutal-lg active:translate-x-0.5 active:translate-y-0.5 ${primaryBg}`}
         >
           {primaryLabel}
           <span className="material-symbols-outlined text-base">{primaryIcon}</span>
-        </a>
+        </Link>
         <a
-          href="https://ui-ux-industri.0xzahh.dev/"
+          href={designHref}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 rounded-full border-3 border-black bg-card-light px-4 py-2.5 font-display text-sm font-bold shadow-neobrutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neobrutal-lg active:translate-x-0.5 active:translate-y-0.5"
@@ -423,10 +424,12 @@ function WorkSection() {
                 tag="#PROJECT_01 · Education Platform"
                 title="Interactive Education Web App"
                 desc="A friendly learning platform for students and teachers: interactive lessons, auto-graded quizzes, progress tracking, live classroom sessions, and offline-first content that works on any device."
-                primaryLabel="Launch App"
+                prototypeHref="/pendidikan/"
+                designHref="https://www.figma.com/design/JYfKR5p5sovQ3GU9jpa77b/Untitled?node-id=0-1&p=f"
+                primaryLabel="Open Prototype"
                 primaryIcon="north_east"
                 primaryBg="bg-primary"
-                secondaryLabel="View Details"
+                secondaryLabel="Open Design"
                 secondaryIcon="visibility"
               />
               <div className="w-full lg:w-1/2">
@@ -438,7 +441,7 @@ function WorkSection() {
                       <span className="h-3 w-3 rounded-full border-[1.5px] border-black bg-verified" />
                     </div>
                     <span className="font-display text-[10px] font-bold uppercase text-black">
-                      https://ui-ux-pendidikan.0xzahh.dev
+                      /pendidikan/
                     </span>
                     <span className="material-symbols-outlined text-sm text-black">tab</span>
                   </div>
@@ -471,7 +474,7 @@ function WorkSection() {
                       <span className="h-3 w-3 rounded-full border-[1.5px] border-black bg-verified" />
                     </div>
                     <span className="font-display text-[10px] font-bold uppercase text-black">
-                      ops.acme.io/floor
+                      /industri/
                     </span>
                     <span className="material-symbols-outlined text-sm text-black">tab</span>
                   </div>
@@ -490,11 +493,13 @@ function WorkSection() {
                 tag="#PROJECT_02 · Industrial Operations"
                 title="Industrial Operations Web App"
                 desc="A rugged operations console for factories and warehouses: real-time machine telemetry, predictive maintenance alerts, shift scheduling, inventory control, and role-based access for the shop floor."
-                primaryLabel="Read Case Study"
-                primaryIcon="menu_book"
+                prototypeHref="/industri/"
+                designHref="https://www.figma.com/design/hpcSxwr5Dzf0SMTwCRmEdW/Project?node-id=0-1&p=f"
+                primaryLabel="Open Prototype"
+                primaryIcon="north_east"
                 primaryBg="bg-badge-yellow"
-                secondaryLabel="View Live Demo ↗"
-                secondaryIcon="code"
+                secondaryLabel="Open Design"
+                secondaryIcon="visibility"
               />
             </div>
           </div>
