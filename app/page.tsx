@@ -343,6 +343,7 @@ function ProjectContent({
   secondaryIcon,
   prototypeHref,
   designHref,
+  reportHref,
 }: {
   tag: string;
   title: string;
@@ -354,6 +355,7 @@ function ProjectContent({
   secondaryIcon: string;
   prototypeHref: string;
   designHref: string;
+  reportHref: string;
 }) {
   return (
     <div className="flex-1">
@@ -382,6 +384,15 @@ function ProjectContent({
           <span className="material-symbols-outlined text-base">{secondaryIcon}</span>
           {secondaryLabel}
         </a>
+        <a
+          href={reportHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border-3 border-black bg-card-light px-4 py-2.5 font-display text-sm font-bold shadow-neobrutal transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neobrutal-lg active:translate-x-0.5 active:translate-y-0.5"
+        >
+          <span className="material-symbols-outlined text-base">description</span>
+          Read Report (PDF)
+        </a>
       </div>
     </div>
   );
@@ -405,27 +416,28 @@ function WorkSection() {
               </span>{" "}
               &amp;{" "}
               <span className="ml-1 inline-block rounded-lg border-3 border-black bg-badge-yellow px-2 py-0.5 shadow-neobrutal-sm">
-                Live Deployments
+                Interactive Prototypes
               </span>
             </h2>
             <p className="max-w-2xl text-sm font-semibold leading-relaxed text-slate-600 sm:text-base">
-              Two flagship builds - an interactive education platform and a heavy-duty industrial
-              operations dashboard.
+              Two UI/UX projects - a transparent grading companion for students and a village
+              work program platform for residents and officers.
             </p>
           </div>
 
           {/* 2 - Project 1: Education */}
           <div className="relative overflow-clip rounded-2xl border-4 border-black bg-card-light p-5 shadow-neobrutal-lg sm:p-8">
             <span className="absolute -top-3 right-6 hidden rotate-2 rounded-lg border-3 border-black bg-pastel-mint px-3 py-1 font-display text-xs font-bold shadow-neobrutal-sm sm:block">
-              ★ Live in Classrooms
+              ★ For FEB UM Students
             </span>
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
               <ProjectContent
-                tag="#PROJECT_01 · Education Platform"
-                title="Interactive Education Web App"
-                desc="A friendly learning platform for students and teachers: interactive lessons, auto-graded quizzes, progress tracking, live classroom sessions, and offline-first content that works on any device."
+                tag="#PROJECT_01 · Education"
+                title="NILARA: Transparent Grading Companion"
+                desc="A web app prototype that helps Economics and Business students at Universitas Negeri Malang understand their grades: component weights, rubrics and lecturer feedback in one place, plus an AI assistant that explains results but never decides or changes them."
                 prototypeHref="/pendidikan/"
                 designHref="https://www.figma.com/design/JYfKR5p5sovQ3GU9jpa77b/Untitled?node-id=0-1&p=f"
+                reportHref="/reports/laporan-pendidikan-nilara.pdf"
                 primaryLabel="Open Prototype"
                 primaryIcon="north_east"
                 primaryBg="bg-primary"
@@ -451,8 +463,8 @@ function WorkSection() {
                     </div>
                   </div>
                   <span className="absolute -bottom-4 -left-4 flex rotate-6 items-center gap-1.5 rounded-xl border-3 border-black bg-badge-yellow px-2 py-1 font-display text-[11px] font-bold shadow-neobrutal">
-                    <span className="material-symbols-outlined text-sm">verified</span>
-                    Works Offline!
+                    <span className="material-symbols-outlined text-sm">auto_awesome</span>
+                    AI Grade Assistant
                   </span>
                 </div>
               </div>
@@ -462,7 +474,7 @@ function WorkSection() {
           {/* 3 - Project 2: Protocol */}
           <div className="relative overflow-clip rounded-2xl border-4 border-black bg-card-light p-5 shadow-neobrutal-lg sm:p-8">
             <span className="absolute -top-3 left-6 hidden -rotate-2 rounded-lg border-3 border-black bg-pastel-lavender px-3 py-1 font-display text-xs font-bold shadow-neobrutal-sm sm:block">
-              ⚡ On the Factory Floor
+              ⚡ For Residents & Village Officers
             </span>
             <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-center">
               <div className="w-full lg:w-1/2">
@@ -484,17 +496,18 @@ function WorkSection() {
                     </div>
                   </div>
                   <span className="absolute -bottom-4 -right-4 flex -rotate-6 items-center gap-1.5 rounded-xl border-3 border-black bg-badge-yellow px-2 py-1 font-display text-[11px] font-bold shadow-neobrutal">
-                    <span className="material-symbols-outlined text-sm">monitoring</span>
-                    24/7 Monitoring
+                    <span className="material-symbols-outlined text-sm">devices</span>
+                    Mobile + Desktop
                   </span>
                 </div>
               </div>
               <ProjectContent
-                tag="#PROJECT_02 · Industrial Operations"
-                title="Industrial Operations Web App"
-                desc="A rugged operations console for factories and warehouses: real-time machine telemetry, predictive maintenance alerts, shift scheduling, inventory control, and role-based access for the shop floor."
+                tag="#PROJECT_02 · Village Work Program"
+                title="SI-PADU Sampang: Cash-for-Work Platform"
+                desc="A responsive web app prototype for the village cash-for-work program (Padat Karya Tunai Desa) in Sampang: residents find suitable activities with AI-explained recommendations and track their applications, while village officers manage activities and make the final decision."
                 prototypeHref="/industri/"
                 designHref="https://www.figma.com/design/hpcSxwr5Dzf0SMTwCRmEdW/Project?node-id=0-1&p=f"
+              reportHref="/reports/laporan-industri-si-padu.pdf"
                 primaryLabel="Open Prototype"
                 primaryIcon="north_east"
                 primaryBg="bg-badge-yellow"
