@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 export function PrototypePage({
   title,
   designUrl,
+  reportUrl,
   children,
 }: {
   title: string;
   designUrl: string;
+  reportUrl: string;
   children?: ReactNode;
 }) {
   return (
@@ -20,6 +22,14 @@ export function PrototypePage({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {children}
+        <a
+          className="rounded-full border border-black bg-card-light px-3 py-2 text-sm font-bold hover:bg-primary/40"
+          href={reportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read report (PDF)
+        </a>
         <a
           className="rounded-full border border-black bg-primary px-3 py-2 text-sm font-bold hover:bg-primary-dark"
           href={designUrl}

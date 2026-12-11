@@ -64,6 +64,11 @@ export function PrototypeViewer({ children }: { children: ReactNode }) {
               ? "https://www.figma.com/design/hpcSxwr5Dzf0SMTwCRmEdW/Project?node-id=0-1&p=f"
               : "https://www.figma.com/design/JYfKR5p5sovQ3GU9jpa77b/Untitled?node-id=0-1&p=f"
           }
+          reportUrl={
+            isIndustri
+              ? "/reports/laporan-industri-si-padu.pdf"
+              : "/reports/laporan-pendidikan-nilara.pdf"
+          }
         >
           {isIndustri && (
             <div
